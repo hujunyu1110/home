@@ -143,10 +143,10 @@ var vm = new Vue({
                     },
                     {
                         index: "3 1",
-                        url: "https://www.zhihu.com/",
-                        icon_class: "icon_logo nf nf-fa-book",
-                        icon_color: "color: #2b8ef1",
-                        name_txt: " Zhihu ",
+                        url: "https://x.com/i/grok",
+                        icon_class: "icon_logo nf nf-cod-openai",
+                        icon_color: "color: #0b0d0f",
+                        name_txt: " Grok ",
                         icon: "\f08f3"
                     },
                     {
