@@ -144,7 +144,7 @@ var vm = new Vue({
                     {
                         index: "3 1",
                         url: "https://x.com/i/grok",
-                        icon_class: "icon_logo nf nf-cod-openai",
+                        icon_class: "icon_logo nf nf-md-rocket_outline",
                         icon_color: "color: #0b0d0f",
                         name_txt: " Grok ",
                         icon: "\f08f3"
