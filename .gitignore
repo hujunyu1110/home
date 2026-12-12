@@ -7,3 +7,5 @@ vcs.xml
 .vscode
 .idea
 oil.html
+
+node_modules/
