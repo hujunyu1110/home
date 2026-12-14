@@ -10,3 +10,6 @@ index,url,icon_class,icon_color,name_txt
 3 1,https://www.nerdfonts.com/,icon_logo nf nf-seti-font,color: #625c50;, Nerd-Font 
 3 2,https://feiji666.net/,icon_logo nf nf-fa-plane,color: #6777ef;, PlaneCloud 
 3 3,https://app.bstex.club/#/dashboard,icon_logo nf nf-md-rocket,color: #6777ef;,BSTE
+3 4,https://x.com/i/grok,icon_logo nf nf-md-rocket_outline,color: #0b0d0f,Grok
+4 1,https://gemini.google.com/app,icon_logo nf nf-md-star_four_points,"background: linear-gradient(to bottom right, rgba(0, 119, 255, 0.85), #FF4040, #FFA500, #00FF00);background-clip: text;-webkit-background-clip: text;-webkit-text-fill-color: transparent;",Gemini
+4 2,https://chatgpt.com/c,icon_logo nf nf-md-microsoft_azure,color: #0b0d0f,ChatGPT
