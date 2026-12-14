@@ -6,8 +6,5 @@ index,url,icon_class,icon_color,name_txt
 2 1,https://hujunyu1110.github.io/AnalysisMS/,icon_logo nf nf-md-duck,color: #EE3B3B, AnalysisMS 
 2 2,https://QuickConnect.cn/springduck,icon_logo nf nf-md-nas,color: #00BFFF, Synology Quick 
 2 3,http://192.168.31.52:5000,icon_logo nf nf-md-nas,color: #EE9A00, Synology Local 
-2 3,http://lounylalala.top:5244,icon_logo nf nf-md-google_drive,color: #70c6be, Alist 
-2 3,http://lounylalala.top:1880,icon_logo nf nf-md-nodejs,color: #EE9A00, Node-Red 
-2 3,http://lounylalala.top:5500,icon_logo nf nf-md-microsoft_visual_studio_code,color: #22a7f2, Live Server 
 3 4,https://console.cloud.tencent.com,icon_logo nf nf-fae-cloud,color: #1E90FF, Tencent 
 3 4,https://home.console.aliyun.com/home/dashboard,icon_logo nf nf-fae-cloud,color: #ff6a00, Aliyun 
