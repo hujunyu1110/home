@@ -579,54 +579,54 @@ var vm = new Vue({
 })
 
 /* 天气模块 */
-var weathertoday_v = new Vue({
-    el: '#weathertoday', data: {
-        weathertoday: '', currentTime: '',
-    }, created: function () {
-        this.getWeather()
-    }, mounted() {
-        // 每秒更新一次时间
-        this.timer = setInterval(this.updateTime, 1000);
-    }, beforeDestroy() {
-        // 清除定时器，避免内存泄漏
-        clearInterval(this.timer);
-    }, methods: {
-        getCurrentTime: function () {
-            let now = new Date();
-            let year = now.getFullYear()
-            let month = ('0' + (now.getMonth() + 1)).slice(-2)
-            let day = ('0' + now.getDate()).slice(-2)
-            let hours = ('0' + now.getHours()).slice(-2)
-            let minutes = ('0' + now.getMinutes()).slice(-2)
-            let seconds = ('0' + now.getSeconds()).slice(-2)
-            return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds
-        }, updateTime() {
-            this.currentTime = this.getCurrentTime();
-        }, getWeather: function () {
-            this.$http.get('https://restapi.amap.com/v3/weather/weatherInfo?key=c4c1852df655e3f701e2989729041c23&city=110000&extensions=all').then(function (res) {
-                this.info = res.body
-                let obj = res.body
-                let forecasts = obj['forecasts']
-                let forecasts0 = forecasts[0]
-                let casts = forecasts0['casts']
-                let casts0 = casts[0]
-                let tem1 = casts0['nighttemp_float']
-                let tem2 = casts0['daytemp_float']
-                let wea = casts0['dayweather']
-                let datenow = casts0['week']
-                if (datenow === '1') datenow = '  Mon'
-                if (datenow === '2') datenow = '  Tue'
-                if (datenow === '3') datenow = '  Wen'
-                if (datenow === '4') datenow = '  Thu'
-                if (datenow === '5') datenow = '  Fri'
-                if (datenow === '6') datenow = '  Sat'
-                if (datenow === '7') datenow = '  Sun'
-                this.weathertoday = datenow + " | " + tem1 + "℃ ~ " + tem2 + "℃ | " + wea
-            }, function () {
-            })
-        }
-    },
-})
+// var weathertoday_v = new Vue({
+//     el: '#weathertoday', data: {
+//         weathertoday: '', currentTime: '',
+//     }, created: function () {
+//         this.getWeather()
+//     }, mounted() {
+//         // 每秒更新一次时间
+//         this.timer = setInterval(this.updateTime, 1000);
+//     }, beforeDestroy() {
+//         // 清除定时器，避免内存泄漏
+//         clearInterval(this.timer);
+//     }, methods: {
+//         getCurrentTime: function () {
+//             let now = new Date();
+//             let year = now.getFullYear()
+//             let month = ('0' + (now.getMonth() + 1)).slice(-2)
+//             let day = ('0' + now.getDate()).slice(-2)
+//             let hours = ('0' + now.getHours()).slice(-2)
+//             let minutes = ('0' + now.getMinutes()).slice(-2)
+//             let seconds = ('0' + now.getSeconds()).slice(-2)
+//             return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds
+//         }, updateTime() {
+//             this.currentTime = this.getCurrentTime();
+//         }, getWeather: function () {
+//             this.$http.get('https://restapi.amap.com/v3/weather/weatherInfo?key=c4c1852df655e3f701e2989729041c23&city=110000&extensions=all').then(function (res) {
+//                 this.info = res.body
+//                 let obj = res.body
+//                 let forecasts = obj['forecasts']
+//                 let forecasts0 = forecasts[0]
+//                 let casts = forecasts0['casts']
+//                 let casts0 = casts[0]
+//                 let tem1 = casts0['nighttemp_float']
+//                 let tem2 = casts0['daytemp_float']
+//                 let wea = casts0['dayweather']
+//                 let datenow = casts0['week']
+//                 if (datenow === '1') datenow = '  Mon'
+//                 if (datenow === '2') datenow = '  Tue'
+//                 if (datenow === '3') datenow = '  Wen'
+//                 if (datenow === '4') datenow = '  Thu'
+//                 if (datenow === '5') datenow = '  Fri'
+//                 if (datenow === '6') datenow = '  Sat'
+//                 if (datenow === '7') datenow = '  Sun'
+//                 this.weathertoday = datenow + " | " + tem1 + "℃ ~ " + tem2 + "℃ | " + wea
+//             }, function () {
+//             })
+//         }
+//     },
+// })
 var openDiv = new Vue({
     el: '#holiday',
     methods: {
