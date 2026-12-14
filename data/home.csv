@@ -8,6 +8,6 @@ index,url,icon_class,icon_color,name_txt
 3 5,https://worldofwarships.asia/zh-sg/,icon_logo nf nf-md-anchor,color: #01aab0, Wows 
 3 1,https://x.com/i/grok,icon_logo nf nf-md-rocket_outline,color: #0b0d0f, Grok 
 2 3,https://mail.qq.com/,icon_logo nf nf-oct-mail,color: #EEAD0E, QQMail 
-3 2,https://app.apifox.com/main/teams/445141?tab=project,icon_logo nf nf-md-microsoft_edge,color: #e403f893, AirFox 
 2 5,https://gitee.com,icon_logo nf nf-dev-git,color: #FF0000, Gitee 
 3 1,https://github.com/,icon_logo nf nf-cod-github,color: #1f2328, GitHub 
+2 4,https://chat.deepseek.com/,icon_logo nf nf-md-docker,color: #4D6BFE,DeepSeek

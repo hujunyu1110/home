@@ -6,7 +6,7 @@ index,url,icon_class,icon_color,name_txt
 3 3,https://192.168.121.25,icon_logo nf nf-oct-server,color: #1E90FF,VCenter顺义
 1 3,http://hr.kymy.vip:7070/ess,icon_logo nf nf-md-contacts,"	#B22222",贸易EHR
 1 4,https://docs.qq.com/sheet/DRW13d01rTlZyZFpp?tab=imq9vh,icon_logo nf nf-md-microsoft_excel,color: #9ACD32,例会工作表
-2 1,https://dl.sphchina.com/idp/authcenter/ActionAuthChain?entityId=OA,icon_logo nf nf-dev-google_cloud_platform,color: #008B45,OA
+2 1,https://dl.sphchina.com/idp/authcenter/ActionAuthChain?entityId=OA,icon_logo nf nf-md-google_circles,color: #008B45,OA
 2 2,https://pan.kymy.vip:9999/,icon_logo nf nf-fa-hdd_o,"color: #4169E1	",联想网盘
 2 4,http://192.168.118.135:8050/,icon_logo nf nf-md-hospital_box_outline,color: #A52A2A,MY社保登记
 3 4,https://192.168.111.252:5001,icon_logo nf nf-md-nas,color: #EE7621,Nas丰台
@@ -20,3 +20,4 @@ index,url,icon_class,icon_color,name_txt
 5 3,hhttp://biportal.kymy.vip:8855/webroot/decision/login,icon_logo nf nf-oct-table,color: #0085e0,数据报表
 4 6,http://192.168.118.158:8080/webroot/decision/login,icon_logo nf nf-md-cat,color: #CD853F,FDL
 3 2,https://boardmix.cn/app/my-space,icon_logo nf nf-md-developer_board,color: #BA55D3, BoardMix 
+3 2,https://app.apifox.com/main/teams/445141?tab=project,icon_logo nf nf-md-microsoft_edge,color: #e403f893, AirFox 
