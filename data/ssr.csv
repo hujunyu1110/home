@@ -7,5 +7,6 @@ index,url,icon_class,icon_color,name_txt
 2 2,https://mail.google.com/mail/,icon_logo nf nf-md-gmail,"background: linear-gradient(to bottom right,rgba(0, 119, 255, 0.85), #FF0000, #FFA500, #00FF00);background-clip: text;-webkit-background-clip: text;-webkit-text-fill-color: transparent;", GMail 
 2 3,https://www.youtube.com,icon_logo nf nf-fa-youtube,color: #FF4500;, Youtube 
 2 4,https://x.com/,icon_logo nf nf-md-twitch,color: #96028e;, Twitch 
-2 4,https://www.nerdfonts.com/,icon_logo nf nf-seti-font,color: #625c50;, Nerd-Font 
-2 4,https://feiji666.net/,icon_logo nf nf-fa-plane,color: #6777ef;, PlaneCloud 
+3 1,https://www.nerdfonts.com/,icon_logo nf nf-seti-font,color: #625c50;, Nerd-Font 
+3 2,https://feiji666.net/,icon_logo nf nf-fa-plane,color: #6777ef;, PlaneCloud 
+3 3,https://app.bstex.club/#/dashboard,icon_logo nf nf-md-rocket,color: #6777ef;,BSTE
