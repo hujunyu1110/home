@@ -10,6 +10,6 @@ index,url,icon_class,icon_color,name_txt
 1 2,https://www.pixiv.net/,icon_logo nf nf-md-alpha_p_box,color: #1E90FF;, Pixiv 
 1 3,https://www.instagram.com/,icon_logo nf nf-md-instagram,"background: linear-gradient(to bottom,rgb(204, 50, 191), #FF4040,rgb(255, 196, 0));-webkit-background-clip: text;-webkit-text-fill-color: transparent;", Instagram 
 1 4,https://www.pinterest.com/,icon_logo nf nf-fa-pinterest_p,color: #FF0000;, Pinterest 
-4 2,https://chatgpt.com/c,icon_logo nf nf-md-microsoft_azure,color: #0b0d0f,ChatGPT
+4 2,https://chatgpt.com/c,icon_logo nf nf-fa-dragon,color: #0b0d0f,ChatGPT
 2 4,https://x.com/,icon_logo nf nf-md-twitch,color: #96028e;, Twitch 
 3 1,https://www.nerdfonts.com/,icon_logo nf nf-seti-font,color: #625c50;, Nerd-Font 
