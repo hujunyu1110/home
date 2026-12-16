@@ -1,23 +1,23 @@
 index,url,icon_class,icon_color,name_txt
-1 5,https://kymy.vip,icon_logo nf nf-fa-building_o,color: #00BFFF,贸易门户
-1 1,https://vpn.kymy.vip:8443/,icon_logo nf nf-md-vpn,color: #008B8B,贸易VPN
-3 1,https://10.100.107.38,icon_logo nf nf-oct-fiscal_host,color: #008B45,HealthLink
-3 2,https://192.168.120.10,icon_logo nf nf-oct-server,color: #EE7621,VCenter丰台
-3 3,https://192.168.121.25,icon_logo nf nf-oct-server,color: #1E90FF,VCenter顺义
-1 3,http://hr.kymy.vip:7070/ess,icon_logo nf nf-md-contacts,"	#B22222",贸易EHR
-1 4,https://docs.qq.com/sheet/DRW13d01rTlZyZFpp?tab=imq9vh,icon_logo nf nf-md-microsoft_excel,color: #9ACD32,例会工作表
-2 1,https://dl.sphchina.com/idp/authcenter/ActionAuthChain?entityId=OA,icon_logo nf nf-md-google_circles,color: #008B45,OA
-2 2,https://pan.kymy.vip:9999/,icon_logo nf nf-fa-hdd_o,"color: #4169E1	",联想网盘
-2 4,http://192.168.118.135:8050/,icon_logo nf nf-md-hospital_box_outline,color: #A52A2A,MY社保登记
-3 4,https://192.168.111.252:5001,icon_logo nf nf-md-nas,color: #EE7621,Nas丰台
-3 5,https://192.168.122.8:5001,icon_logo nf nf-md-nas,color: #1E90FF,Nas顺义
-3 6,https://vdi.sphkeyuan.cn/admin/,icon_logo nf nf-cod-vm_active,color: #EE7621,HorizenAdmin
-4 1,https://vdi.sphkeyuan.cn/,icon_logo nf nf-cod-vm,color: #1E90FF,Horizen
-4 3,http://192.168.118.63,icon_logo nf nf-md-api,color: #1E90FF,ESB生产
-6 3,http://kyttms.sphkeyuan.com:18080/logincenter/wmslogin#home,icon_logo nf nf-md-oci,color: #d12b20,富勒WMS
-6 4,http://kyttms.sphkeyuan.com:28080/logincenter/tmslogin#home,icon_logo nf nf-md-oci,color: #d12b20,富勒TMS
-5 3,10.11.0.21/business-ui/,icon_logo nf nf-md-clipboard_flow_outline,color: #028bff,业务控制台
-5 3,hhttp://biportal.kymy.vip:8855/webroot/decision/login,icon_logo nf nf-oct-table,color: #0085e0,数据报表
-4 6,http://192.168.118.158:8080/webroot/decision/login,icon_logo nf nf-md-cat,color: #CD853F,FDL
-3 2,https://boardmix.cn/app/my-space,icon_logo nf nf-md-developer_board,color: #BA55D3, BoardMix 
-3 2,https://app.apifox.com/main/teams/445141?tab=project,icon_logo nf nf-md-microsoft_edge,color: #e403f893, AirFox 
+1 5,https://kymy.vip, ,color: #00BFFF,贸易门户
+1 1,https://vpn.kymy.vip:8443/,󰖂 ,color: #008B8B,贸易VPN
+3 1,https://10.100.107.38, ,color: #008B45,HealthLink
+3 2,https://192.168.120.10, ,color: #EE7621,VCenter丰台
+3 3,https://192.168.121.25, ,color: #1E90FF,VCenter顺义
+1 3,http://hr.kymy.vip:7070/ess,󰛋 ,"	#B22222",贸易EHR
+1 4,https://docs.qq.com/sheet/DRW13d01rTlZyZFpp?tab=imq9vh,󱎏 ,color: #9ACD32,例会工作表
+2 1,https://dl.sphchina.com/idp/authcenter/ActionAuthChain?entityId=OA,󰊰 ,color: #008B45,OA
+2 2,https://pan.kymy.vip:9999/, ,"color: #4169E1	",联想网盘
+2 4,http://192.168.118.135:8050/,󰿷 ,color: #A52A2A,MY社保登记
+3 4,https://192.168.111.252:5001,󰣳 ,color: #EE7621,Nas丰台
+3 5,https://192.168.122.8:5001,󰣳 ,color: #1E90FF,Nas顺义
+3 6,https://vdi.sphkeyuan.cn/admin/, ,color: #EE7621,HorizenAdmin
+4 1,https://vdi.sphkeyuan.cn/, ,color: #1E90FF,Horizen
+4 3,http://192.168.118.63,󱂛 ,color: #1E90FF,ESB生产
+6 3,http://kyttms.sphkeyuan.com:18080/logincenter/wmslogin#home,󱋩 ,color: #d12b20,富勒WMS
+6 4,http://kyttms.sphkeyuan.com:28080/logincenter/tmslogin#home,󱋩 ,color: #d12b20,富勒TMS
+5 3,10.11.0.21/business-ui/,󱄗 ,color: #028bff,业务控制台
+5 3,hhttp://biportal.kymy.vip:8855/webroot/decision/login, ,color: #0085e0,数据报表
+4 6,http://192.168.118.158:8080/webroot/decision/login,󰄛 ,color: #CD853F,FDL
+3 2,https://boardmix.cn/app/my-space,󰚗 ,color: #BA55D3, BoardMix 
+3 2,https://app.apifox.com/main/teams/445141?tab=project,󰇩 ,color: #e403f893, AirFox 
