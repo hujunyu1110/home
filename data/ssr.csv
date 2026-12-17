@@ -6,7 +6,7 @@ index,url,icon_class,icon_color,name_txt
 2 1,https://feiji666.net/, ,color: #6777ef;, PlaneCloud 
 2 2,https://app.bstex.club/#/dashboard,󰑣 ,color: #6777ef;,BSTE
 2 3,https://x.com/home, ,color: #1E90FF;, Twitter 
-2 4,https://x.com/i/grok,󱎯 ,color: #0b0d0f,Grok
+2 4,https://x.com/i/grok, ,color: #0b0d0f,Grok
 3 1,https://www.pixiv.net/,󰬗 ,color: #1E90FF;, Pixiv 
 3 2,https://www.instagram.com/,󰋾 ,"background: linear-gradient(to bottom,rgb(204, 50, 191), #FF4040,rgb(255, 196, 0));-webkit-background-clip: text;-webkit-text-fill-color: transparent;", Instagram 
 3 3,https://www.pinterest.com/, ,color: #FF0000;, Pinterest 
