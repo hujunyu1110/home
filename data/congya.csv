@@ -7,4 +7,6 @@ index,url,icon_class,icon_color,name_txt
 2 2,https://QuickConnect.cn/springduck,󰣳 ,color: #00BFFF, Synology Quick 
 2 3,http://192.168.31.52:5000,󰣳 ,color: #EE9A00, Synology Local 
 3 4,https://console.cloud.tencent.com, ,color: #1E90FF, Tencent 
-3 4,https://home.console.aliyun.com/home/dashboard, ,color: #ff6a00, Aliyun 
+3 4,https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota, ,color: #ff6a00, Bailian 
+3 5,https://platform.minimax.cn/console/recharge-records,󰥛 ,color: #FFA07A, Minimax
+3 6,https://platform.deepseek.com/usage, ,color: #1E90FF, DeepSeek

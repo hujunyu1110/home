@@ -29,7 +29,7 @@
             <div v-bind:class="searchImg_class" v-for="site in search_sites">
                 <div class="divhei" style="padding-left: 2px;padding-right: 4px;padding-top: 2px;padding-bottom: 2px;">
                     <div @click="selectSearch(site.index)" id="baidueng" v-bind:class="site.search_calss">
-                        <i v-bind:style="site.icon_color" class='nf search_logo' style='font-style: normal;'>{{ site.icon_class }}</i>
+                        <i v-bind:style="site.icon_color" class='nf search_logo' style='font-style: normal; font-weight:lighter;'>{{ site.icon_class }}</i>
                         <!-- <i v-bind:style="site.icon_color">{{site.icon}}</i> -->
                         <p class="btntitle">{{site.name_txt}}</p>
                     </div>
@@ -58,7 +58,7 @@
             <div v-bind:class="getPagesStyle()" v-for="site in link_sites">
                 <div class="divhei" style="padding-left: 2px;padding-right: 4px;padding-top: 2px;padding-bottom: 2px;">
                     <div @click="openPage(site.url)" class="firstFlowFirstColm mouseOn">
-                        <i style='font-style: normal; transform: scale(1.2); padding-right: 4px;'
+                        <i style='font-style: normal; font-weight:lighter; transform: scale(1.2); padding-right: 4px;'
                             v-bind:style='site.icon_color'>{{ site.icon_class }}</i>
                         <!-- <i v-bind:style="site.icon_color">{{site.icon}}</i> -->
                         <p style='padding-left: 4px;' class="btntitle">{{site.name_txt}}</p>
@@ -68,10 +68,10 @@
         </div>
 
         <div class="bottom">
-            <i @click="changePages('home')" style='font-style: normal;'> Home</i>
-            <i @click="changePages('congya')" style='font-style: normal;'>󰇥 Congya</i>
-            <i @click="changePages('ssr')" style='font-style: normal;'> SSR</i>
-            <i @click="changePages('work')" style='font-style: normal;'> Work</i>
+            <i @click="changePages('home')" style='font-style: normal; font-weight:lighter;'> Home</i>
+            <i @click="changePages('congya')" style='font-style: normal; font-weight:lighter;'>󰇥 Congya</i>
+            <i @click="changePages('ssr')" style='font-style: normal; font-weight:lighter;'> SSR</i>
+            <i @click="changePages('work')" style='font-style: normal; font-weight:lighter;'> Work</i>
         </div>
 
     </div>
