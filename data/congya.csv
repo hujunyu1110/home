@@ -1,17 +1,13 @@
 index,url,icon_class,icon_color,name_txt
 1 1,http://192.168.1.1,󰩩 ,color: #FF0000, Wo-Model 
 1 2,http://192.168.31.1,󰩩 ,color: #EE9A00, Mi-Rounter 
-1 3,,,,
-1 4,,,,
+1 3,https://QuickConnect.cn/springduck,󰣳 ,color: #00BFFF, Synology Quick 
+1 4,http://192.168.31.52:5000,󰣳 ,color: #EE9A00, Synology Local 
 2 1,https://hujunyu1110.github.io/loveIting/,󰇥 ,color: #FFA07A, loveiting 
 2 2,https://hujunyu1110.github.io/ToDoList/,󰇥 ,color: #6B8E23, Calender 
 2 3,https://hujunyu1110.github.io/AnalysisMS/,󰇥 ,color: #EE3B3B, AnalysisMS 
 2 4,,,,
-3 1,https://QuickConnect.cn/springduck,󰣳 ,color: #00BFFF, Synology Quick 
-3 2,http://192.168.31.52:5000,󰣳 ,color: #EE9A00, Synology Local 
-3 3,,,,
-3 4,,,,
-4 1,https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota, ,color: #ff6a00, Bailian 
-4 2,https://platform.minimax.cn/console/recharge-records,󰥛 ,color: #FFA07A, Minimax
-4 3,https://platform.deepseek.com/usage, ,color: #1E90FF, DeepSeek
-4 4,https://ecloud.10086.cn/api/page/maas/province/overview, ,#00BFFF,Moma
+3 1,https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota, ,color: #ff6a00, Bailian 
+3 2,https://platform.minimax.cn/console/recharge-records,󰥛 ,color: #FFA07A, Minimax
+3 3,https://platform.deepseek.com/usage, ,color: #1E90FF, DeepSeek
+3 4,https://ecloud.10086.cn/api/page/maas/province/overview, ,color: #00BFFF,Moma

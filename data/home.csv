@@ -1,13 +1,13 @@
 index,url,icon_class,icon_color,name_txt
-1 3,https://www.icloud.com.cn/,,color: #708090, iCloud 
-1 4,https://www.office.com/,󰏆,color: #EE4000, Office 
-2 4,https://mp.weixin.qq.com,󰘑 ,color: #32CD32, WeChat 
-3 2,https://filehelper.weixin.qq.com/,󰘑 ,color: #32CD32,Filer
-2 1,https://www.xiaohongshu.com/explore,󰂺,color: #ff0000, Red 
-2 2,https://www.bilibili.com/,󰟴 ,color: #FF69B4, BiliBili 
-3 5,https://worldofwarships.asia/zh-sg/,󰀱 ,color: #01aab0, Wows 
-3 1,https://x.com/i/grok,󱎯,color: #0b0d0f, Grok 
-2 3,https://mail.qq.com/, ,color: #EEAD0E, QQMail 
-2 5,https://gitee.com, ,color: #FF0000, Gitee 
-3 1,https://github.com/, ,color: #1f2328, GitHub 
-2 4,https://chat.deepseek.com/,󰡨 ,color: #4D6BFE,DeepSeek
+1 1,https://www.icloud.com.cn/,,color: #708090, iCloud 
+1 2,https://worldofwarships.asia/zh-sg/,󰀱 ,color: #01aab0, Wows 
+1 3,https://github.com/, ,color: #1f2328, GitHub 
+1 4,https://gitee.com, ,color: #FF0000, Gitee 
+2 1,https://mp.weixin.qq.com,󰘑 ,color: #32CD32, WeChat 
+2 2,https://filehelper.weixin.qq.com/,󰘑 ,color: #32CD32,Filer
+2 3,https://www.bilibili.com/,󰟴 ,color: #FF69B4, BiliBili 
+2 4,https://www.xiaohongshu.com/explore,󰂺,color: #ff0000, Red 
+3 1,https://mail.qq.com/, ,color: #EEAD0E, QQMail 
+3 2,https://x.com/i/grok,󱎯,color: #0b0d0f, Grok 
+3 3,https://www.qianwen.com/, ,color: #2e80eb, Qwen 
+3 4,https://chat.deepseek.com/,󰡨 ,color: #4D6BFE,DeepSeek
