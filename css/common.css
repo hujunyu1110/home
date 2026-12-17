@@ -1,12 +1,19 @@
-/* @font-face {
+@font-face {
     font-family: "NFFonts";
     src: url("../fonts/Symbols-2048-em Nerd Font Complete.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
-} */
+}
 
 @font-face {
     font-family: "MapleMonoNF";
+    src: url("../fonts/MapleMono-NF-Regular_minified.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "MapleMonoNF-CN";
     src: url("../fonts/MapleMono-NF-CN-Regular.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
@@ -14,7 +21,7 @@
 
 body {
     background-color: #e6e9ef;
-    font-family: MapleMonoNF, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
+    font-family: NFFonts, MapleMonoNF, MapleMonoNF-CN, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
     padding: 0;
     margin: 0;
     border: 0;
