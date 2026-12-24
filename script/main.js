@@ -37,7 +37,18 @@ var vm = new Vue({
         this.methodToTrigger()
         //this.createData('/files/' + tittle_str + '.json')
         this.createData(tittle_str)
+    }, mounted: function () {
+        // 窗口尺寸变化时重新计算布局
+        window.addEventListener('resize', this.onResize)
+    }, beforeDestroy: function () {
+        window.removeEventListener('resize', this.onResize)
+        clearTimeout(this._resizeTimer)
     }, methods: {
+        // 窗口尺寸变化后重新计算横竖屏布局（100ms 防抖）
+        onResize: function () {
+            clearTimeout(this._resizeTimer)
+            this._resizeTimer = setTimeout(() => this.methodToTrigger(), 100)
+        },
         // 打开页面
         openPage: (url) => {
             window.open(url, "_blank");
@@ -81,6 +92,11 @@ var vm = new Vue({
             let he = document.body.clientHeight;
             let wi = document.body.clientWidth;
             if (he < wi) {
+                this.searchImgEx4_class = 'col-xs-6 col-sm-4 firstFlowoo searchImgEx4'
+                this.searchImgEx5_class = 'col-xs-6 col-sm-5 firstFlowoo searchImgEx5'
+                this.searchImg_class = "col-xs-6 col-sm-1 firstFlowcc searchImg"
+                this.searchExCh_class = "col-xs-5 col-sm-3 firstFlow searchExCh"
+                this.searchCh_class = "col-xs-5 col-sm-5 firstFlow searchCh"
             } else {
                 this.searchImgEx4_class = 'col-xs-6 col-sm-3 firstFlowoo searchImgEx4'
                 this.searchImgEx5_class = 'col-xs-6 firstFlowoo searchImgEx5'
@@ -88,9 +104,6 @@ var vm = new Vue({
                 this.searchExCh_class = "col-xs-5 col-sm-1 firstFlow searchExCh"
                 this.searchCh_class = "col-xs-5 col-sm-9 firstFlow searchCh"
             }
-        }, createJson: function () {
-            let json_obj = { data: this.link_sites }
-            console.log(JSON.stringify(json_obj))
         },
         // 初始化数组及序号
         // 数据来源于 ./data/<page>.csv，表头：index,url,icon_class,icon_color,name_txt

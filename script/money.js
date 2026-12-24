@@ -50,12 +50,10 @@ var vm = new Vue({
     },
     methods: {
         getMoney2m: function () {
-            console.log("查询本地数据");
             // let money2M = getCookie("money")
             let money2M = localStorage.getItem("money")
 
             if (money2M === "" || money2M === null || typeof money2M === "undefined") {
-                console.log('本地无可以用数据')
                 this.getNewMoney2m()
             }
             else {
@@ -64,22 +62,18 @@ var vm = new Vue({
                 if (code === 1) {
                     let dataDate = money["data"]["updateTime"].substring(0, 10)
                     if (dataDate === todayDate) {
-                        console.log('使用本地数据')
                         this.moneyList = this.createIndex(money)
                     }
                     else {
-                        console.log('本地数据已过期')
                         this.getNewMoney2m()
                     }
                 } else {
                     alert('请求汇率数据过于频繁请稍后刷新进入！')
-                    console.log('本地数据错误')
                     this.getNewMoney2m()
                 }
             }
         },
         getNewMoney2m: function () {
-            console.log("请求新汇率数据")
             this.$http
                 .get(
                     "https://www.mxnzp.com/api/exchange_rate/list/v2?app_id=bxnurqmkpdmwoo7s&app_secret=Q4MroRCJQxBHSCxSYjSShmS4qiSHQ1B0"

@@ -403,3 +403,39 @@ div .firstFlowFirstColmo {
     }
 
 }
+/* ===== 手机窄屏适配（viewport=device-width 后在 440px 左右生效） ===== */
+@media (max-width: 767px) {
+    body { width: 100%; }
+
+    .containerMain { top: 56px; left: 14px; right: 14px; }
+
+    /* 搜索引擎选择行：3 个图标一行居中，去掉左右占位的空列 */
+    .searchModel { transform: none; margin-left: 0; margin-right: 0; margin-bottom: 0; }
+    #search_icons { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; }
+    #search_icons > .searchImgEx4,
+    #search_icons > .searchImgEx5 { display: none; }
+    #search_icons > .searchImg { float: none; width: auto; padding: 0; margin: 0 12px; }
+    #search_icons .divhei { height: 56px; }
+    #search_icons .searchengine { width: auto; margin-bottom: 0; }
+    #search_icons .engon { margin-left: 0; margin-bottom: 0; }
+
+    /* 搜索框行：输入框自适应 + 按钮固定宽度 */
+    .searchModel { display: flex; align-items: center; }
+    .searchExCh { display: none; }
+    .searchCh { float: none; width: auto; flex: 1 1 auto; padding: 0; }
+    .searchModel > .col-xs-5.col-sm-1 { float: none; width: 52px; flex: 0 0 52px; padding: 0; }
+    #Oinput { height: 44px; margin-bottom: 0; }
+    .searchModel .col-xs-5 .divhei { height: 44px; }
+    #search { height: 44px; margin-bottom: 0; }
+    #search i { transform: none; }
+
+    /* 链接列表：两列网格 */
+    .all_link { display: flex; flex-wrap: wrap; margin: 8px 0 0; padding-bottom: 64px; transform: none; font-size: 15px; }
+    .all_link > div { float: none; width: 50%; flex: 0 0 50%; padding: 0 4px 0 0; }
+    .all_link .divhei { height: 58px; }
+    .all_link .btntitle { margin-left: 4px; font-size: 16px; }
+
+    /* 底部 Tab 栏 */
+    .bottom { bottom: 18px; transform: translate(-50%, 0); font-size: 14px; height: 24px; white-space: nowrap; }
+    .bottom i { margin: 0 8px; }
+}

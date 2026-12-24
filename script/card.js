@@ -195,7 +195,6 @@ var vm = new Vue({
                 banks.push(bankTmp);
                 res.push(arr[i]);
             }
-            console.log(JSON.stringify(res));
             for (let i = 0; i < res.length; i++) {
                 for (let j = 0; j < arr.length; j++) {
                     if (arr[j].bank_name === res[i].bank_name) {
@@ -203,7 +202,6 @@ var vm = new Vue({
                     }
                 }
             }
-            console.log(JSON.stringify(res));
             return res;
         },
         unique0: function (arr) {
