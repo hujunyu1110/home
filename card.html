@@ -29,7 +29,6 @@
             <a href="#sheet_all">All data</a>
             <span @click="clickSheet('card')">Card</span>
             <a href="#sheet_bottom"></a>
-            <!-- <a id="timer">{{ currentTime  }}</a> -->
         </div>
 
         <div v-if="showWho === 'table'" class="sheet_container">
@@ -241,7 +240,7 @@
         <!-- 卡视图 -->
         <div v-bind:class="site.model_class" v-for="site in link_sites" @click="to_top(site.index)"
             v-if="showWho === 'card'">
-            <img v-bind:class="site.img_class" v-bind:src="site.img" alt>
+            <img v-bind:class="site.img_class" v-bind:src="site.img" alt="" loading="lazy" decoding="async">
             <p class="tittle_name">银行名称：</p>
             <p class="detial_name bank_name">{{ site.bank_name
                 }}</p><br />

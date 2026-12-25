@@ -18,7 +18,7 @@
 <div class="containerMain" id="app">
 
     <div @click="click_center(site.index)" v-bind:class="site.model_class" v-for="site in link_sites">
-        <img class="card_img" v-bind:src="site.img" v-bind:alt="site.card_name" v-bind:title="site.card_name">
+        <img class="card_img" v-bind:src="site.img" v-bind:alt="site.card_name" v-bind:title="site.card_name" loading="lazy" decoding="async">
     </div>
 
 </div>

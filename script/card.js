@@ -11,48 +11,14 @@ var vm = new Vue({
         loan_sum: 0,
         loan_splice_sum: 0,
         card_union: [],
-        currentTime: "",
-        year: (new Date()).getFullYear(),
     },
     created: function () {
         let tittle_str = document.title;
         this.createData("./data/" + tittle_str + ".csv");
         // this.createData(tittle_str);
     },
-    mounted() {
-        // 每秒更新一次时间
-        this.timer = setInterval(this.updateTime, 1000);
-    },
-    beforeDestroy() {
-        // 清除定时器，避免内存泄漏
-        clearInterval(this.timer);
-    },
     methods: {
-        getCurrentTime: function () {
-            let now = new Date();
-            let year = now.getFullYear();
-            let month = ("0" + (now.getMonth() + 1)).slice(-2);
-            let day = ("0" + now.getDate()).slice(-2);
-            let hours = ("0" + now.getHours()).slice(-2);
-            let minutes = ("0" + now.getMinutes()).slice(-2);
-            let seconds = ("0" + now.getSeconds()).slice(-2);
-            return (
-                year +
-                "-" +
-                month +
-                "-" +
-                day +
-                " " +
-                hours +
-                ":" +
-                minutes +
-                ":" +
-                seconds
-            );
-        },
-        updateTime() {
-            this.currentTime = this.getCurrentTime();
-        }, // Card页面判断：点击卡片置顶/取消置顶（同一时刻只允许一张置顶）
+        // Card页面判断：点击卡片置顶/取消置顶（同一时刻只允许一张置顶）
         to_top: function (index) {
             const base = "col-sm-4 co-md-2 col-xs-4 ";
             const card = this.link_sites[index];
