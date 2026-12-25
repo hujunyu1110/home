@@ -1,42 +1,7 @@
-setCookie = (cname, cvalue, exdays) => {
-    let d = new Date()
-    d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000)
-    let expires = "expires=" + d.toUTCString()
-    document.cookie = cname + "=" + cvalue + "; " + expires
-}
-getCookie = (cname) => {
-    let name = cname + "=";
-    let ca = document.cookie.split(";");
-    for (let i = 0; i < ca.length; i++) {
-        let c = ca[i]
-        while (c.charAt(0) === " ") c = c.substring(1);
-        if (c.indexOf(name) !== -1) return c.substring(name.length, c.length)
-    }
-    return ""
-};
-clearCookie = (name) => {
-    this.setCookie(name, "", -1)
-}
-checkCookie = () => {
-    let user = this.getCookie("username");
-    if (user !== "") {
-        alert("Welcome again " + user);
-    } else {
-        user = prompt("Please enter your name:", "")
-        if (user !== "" && user != null) {
-            this.setCookie("username", user, 365)
-        }
-    }
-}
-
-
 const now = new Date()
 const year = now.getFullYear()
 const month = ('0' + (now.getMonth() + 1)).slice(-2)
 const day = ('0' + now.getDate()).slice(-2)
-const hours = ('0' + now.getHours()).slice(-2)
-const minutes = ('0' + now.getMinutes()).slice(-2)
-const seconds = ('0' + now.getSeconds()).slice(-2)
 const todayDate = year + '-' + month + '-' + day;
 
 
@@ -53,24 +18,30 @@ var vm = new Vue({
             // let money2M = getCookie("money")
             let money2M = localStorage.getItem("money")
 
-            if (money2M === "" || money2M === null || typeof money2M === "undefined") {
+            if (!money2M) {
                 this.getNewMoney2m()
+                return
             }
-            else {
-                let money = JSON.parse(money2M) //res.body
-                let code = money["code"]
-                if (code === 1) {
-                    let dataDate = money["data"]["updateTime"].substring(0, 10)
-                    if (dataDate === todayDate) {
-                        this.moneyList = this.createIndex(money)
-                    }
-                    else {
-                        this.getNewMoney2m()
-                    }
+            let money = null
+            try {
+                money = JSON.parse(money2M)
+            } catch (e) {
+                localStorage.removeItem("money")
+                this.getNewMoney2m()
+                return
+            }
+            const code = money && money.code
+            if (code === 1) {
+                const updateTime = (money.data && money.data.updateTime) || ""
+                const dataDate = updateTime.substring(0, 10)
+                if (dataDate === todayDate) {
+                    this.moneyList = this.createIndex(money)
                 } else {
-                    alert('请求汇率数据过于频繁请稍后刷新进入！')
                     this.getNewMoney2m()
                 }
+            } else {
+                alert('请求汇率数据过于频繁请稍后刷新进入！')
+                this.getNewMoney2m()
             }
         },
         getNewMoney2m: function () {
@@ -99,10 +70,8 @@ var vm = new Vue({
             return list_data;
         },
         parseMoney: function (money) {
-            let moneyList = [];
-            let data = money["data"];
-            moneyList = data["list"];
-            return moneyList;
+            const data = money && money.data;
+            return (data && data.list) || [];
         },
         CNYInput: function (index) {
             if ("CNY" === this.moneyList[index].to) {

@@ -73,19 +73,19 @@ var vm = new Vue({
                 this.search_sites[i].search_calss = 'firstFlowFirstColm searchengine mouseOn'
             }
         }, witchSearch: function () {
+            const keyword = (this.search_str || '').trim()
+            if (!keyword) return
+            const q = encodeURIComponent(keyword)
             let flag = 0
             for (let i = 0; i < this.search_sites.length; i++) {
                 if (this.search_sites[i].search_calss.indexOf("engon") !== -1) flag = i
             }
-            if (flag === 0) {
-                window.open("https://www.baidu.com/s?ie=UTF-8&wd=" + this.search_str, "_blank");
-            }
-            if (flag === 1) {
-                window.open("https://www.bing.com/search?q=" + this.search_str, "_blank");
-            }
-            if (flag === 2) {
-                window.open("https://www.google.com.hk/search?q=" + this.search_str, "_blank");
-            }
+            const engines = [
+                "https://www.baidu.com/s?ie=UTF-8&wd=" + q,
+                "https://www.bing.com/search?q=" + q,
+                "https://www.google.com.hk/search?q=" + q,
+            ]
+            window.open(engines[flag], "_blank")
             this.search_str = ''
         }, /* 初始化函数 */
         methodToTrigger: function () {
@@ -114,7 +114,7 @@ var vm = new Vue({
                 return
             }
             this.$http.get('./data/' + page + '.csv').then(function (res) {
-                let data = this.parseCsvToJson(res.body)
+                let data = window.CsvUtil.parseCsvToJson(res.body)
                 this.pageCache[page] = data
                 this.link_sites = data
             }, function (err) {
@@ -122,47 +122,6 @@ var vm = new Vue({
                 this.link_sites = []
             })
         },
-        // 以下 CSV 解析函数与 script/card.js 保持一致
-        parseCsvToJson: function (csvText) {
-            // 分割行，兼容\r\n / \n
-            const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
-            if (lines.length === 0) return [];
-            // 表头
-            const headers = this.splitCsvLine(lines[0]);
-            const result = [];
-            // 遍历数据行
-            for (let i = 1; i < lines.length; i++) {
-                const cells = this.splitCsvLine(lines[i]);
-                const row = {};
-                headers.forEach((key, idx) => {
-                    row[key] = cells[idx] ?? "";
-                });
-                result.push(row);
-            }
-            return result;
-        },
-        splitCsvLine: function (line) {
-            const arr = [];
-            let cell = "";
-            let quoteOpen = false;
-            for (const char of line) {
-                if (char === '"') {
-                    quoteOpen = !quoteOpen;
-                } else if (char === "," && !quoteOpen) {
-                    arr.push(cell);
-                    cell = "";
-                } else {
-                    cell += char;
-                }
-            }
-            arr.push(cell);
-            return arr;
-        }, createIndex: function (list_data) {
-            for (let i = 0; i < list_data.length; i++) {
-                list_data[i].index = i
-            }
-            return list_data
-        }
     },
 })
 

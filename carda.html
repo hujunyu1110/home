@@ -10,6 +10,7 @@
     <link href="./css/carda.css" rel="stylesheet"/>
     <script src="./script/base/vue.min.js"></script>
     <script src="./script/base/vue-resource.min.js"></script>
+    <script src="./script/csv.js"></script>
 </head>
 
 <body>
@@ -17,7 +18,7 @@
 <div class="containerMain" id="app">
 
     <div @click="click_center(site.index)" v-bind:class="site.model_class" v-for="site in link_sites">
-        <img alt="" class="card_img" v-bind:src="site.img">
+        <img class="card_img" v-bind:src="site.img" v-bind:alt="site.card_name" v-bind:title="site.card_name">
     </div>
 
 </div>

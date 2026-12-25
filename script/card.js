@@ -52,32 +52,27 @@ var vm = new Vue({
         },
         updateTime() {
             this.currentTime = this.getCurrentTime();
-        }, // Card页面判断
+        }, // Card页面判断：点击卡片置顶/取消置顶（同一时刻只允许一张置顶）
         to_top: function (index) {
-            if (this.link_sites[index].is_top === 0) {
-                let count = 0;
+            const base = "col-sm-4 co-md-2 col-xs-4 ";
+            const card = this.link_sites[index];
+            if (!card) return;
+            if (card.is_top === 0) {
+                // 取消其它卡片的置顶状态
                 for (let i = 0; i < this.link_sites.length; i++) {
-                    count = count + this.link_sites[i].is_top;
+                    const other = this.link_sites[i];
+                    if (other.is_top !== 0) {
+                        other.model_class =
+                            base + other.model_class.replace(" to_center", "");
+                        other.is_top = 0;
+                    }
                 }
-                if (count > 0) {
-                } else {
-                    this.link_sites[index].is_top = 1;
-                    this.link_sites[index].model_class =
-                        this.link_sites[index].model_class.replace(
-                            "col-sm-4 co-md-2 col-xs-4 ",
-                            ""
-                        ) + " to_center";
-                }
+                card.is_top = 1;
+                card.model_class = card.model_class.replace(base, "") + " to_center";
             } else {
-                this.link_sites[index].model_class =
-                    "col-sm-4 co-md-2 col-xs-4 " +
-                    this.link_sites[index].model_class.replace(" to_center", "");
-                this.link_sites[index].is_top = 0;
+                card.model_class = base + card.model_class.replace(" to_center", "");
+                card.is_top = 0;
             }
-        },
-        createJson: function () {
-            let json_obj = { data: this.link_sites };
-            // console.log(JSON.stringify(json_obj));
         },
         clickSheet: function (type) {
             this.showWho = type;
@@ -99,7 +94,8 @@ var vm = new Vue({
                     // console.log(data);
                     // console.log(this.parseCsvToJson(data));
 
-                    data = this.parseCsvToJson(data);
+                    data = window.CsvUtil.parseCsvToJson(data);
+                    data = this.normalizeRows(data);
 
                     data = this.createIndex(data);
                     data = this.disJudge(data);
@@ -274,44 +270,15 @@ var vm = new Vue({
             }
             return card_u;
         },
-        parseCsvToJson: function (csvText) {
-            // 分割行，兼容\r\n / \n
-            const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
-            if (lines.length === 0) return [];
-            // 表头
-            const headers = this.splitCsvLine(lines[0]);
-            const result = [];
-            // 遍历数据行
-            for (let i = 1; i < lines.length; i++) {
-                const cells = this.splitCsvLine(lines[i]);
-                const row = {};
-                headers.forEach((key, idx) => {
-                    row[key] = cells[idx] ?? "";
-                });
-                // 核心：loan_splice 转数字，空/横杠默认0
-                const val = row.loan_splice.trim();
-                row.loan_splice = val === "" || val === "-" ? 0 : parseFloat(val);
-                result.push(row);
+        // 解析后补充：loan_splice 转数字，空/横杠默认 0；is_top 转数字以便比较
+        normalizeRows: function (rows) {
+            for (let i = 0; i < rows.length; i++) {
+                const val = (rows[i].loan_splice || "").trim();
+                rows[i].loan_splice = val === "" || val === "-" ? 0 : parseFloat(val);
+                rows[i].is_top = Number(rows[i].is_top) || 0;
             }
-            return result;
+            return rows;
         },
-        splitCsvLine: function (line) {
-            const arr = [];
-            let cell = "";
-            let quoteOpen = false;
-            for (const char of line) {
-                if (char === '"') {
-                    quoteOpen = !quoteOpen;
-                } else if (char === "," && !quoteOpen) {
-                    arr.push(cell);
-                    cell = "";
-                } else {
-                    cell += char;
-                }
-            }
-            arr.push(cell);
-            return arr;
-        }
 
     },
 });
