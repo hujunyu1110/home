@@ -1,8 +1,8 @@
 index,url,icon_class,icon_color,name_txt
 1 1,http://192.168.1.1,󰩩 ,color: #FF0000, Wo-Model 
 1 2,http://192.168.31.1,󰩩 ,color: #EE9A00, Mi-Rounter 
-1 3,https://QuickConnect.cn/springduck,󰣳 ,color: #00BFFF, Synology Quick 
-1 4,http://192.168.31.52:5000,󰣳 ,color: #EE9A00, Synology Local 
+1 3,https://QuickConnect.cn/springduck,󰣳 ,color: #00BFFF, SynologyQ
+1 4,http://192.168.31.52:5000,󰣳 ,color: #EE9A00, SynologyL
 2 1,https://hujunyu1110.github.io/loveIting/,󰇥 ,color: #FFA07A, loveiting 
 2 2,https://hujunyu1110.github.io/ToDoList/,󰇥 ,color: #6B8E23, Calender 
 2 3,https://hujunyu1110.github.io/AnalysisMS/,󰇥 ,color: #EE3B3B, AnalysisMS 
@@ -12,3 +12,6 @@ index,url,icon_class,icon_color,name_txt
 3 3,https://platform.deepseek.com/usage, ,color: #1E90FF, DeepSeek
 3 4,https://ecloud.10086.cn/api/page/maas/province/overview, ,color: #00BFFF,Moma
 4 1,https://shufulei.net/console, ,color: #f493e0,Soufflé
+4 2,https://faroapi.com/console,󰯺 ,color: #2b1eeb,FaroAPI
+4 3,https://poixe.com/dashboard,󰰘 ,color: #1e96eb,Poixe
+4 4,https://302.ai/, ,color:#1e96eb,302.AI
