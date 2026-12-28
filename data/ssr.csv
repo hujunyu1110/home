@@ -3,8 +3,8 @@ index,url,icon_class,icon_color,name_txt
 1 2,https://mail.google.com/mail/,󰊫 ,"background: linear-gradient(to bottom right,rgba(0, 119, 255, 0.85), #FF0000, #FFA500, #00FF00);background-clip: text;-webkit-background-clip: text;-webkit-text-fill-color: transparent;", GMail 
 1 3,https://www.youtube.com, ,color: #FF4500;, Youtube 
 1 4,https://gemini.google.com/app,󰫢 ,"background: linear-gradient(to bottom right, rgba(0, 119, 255, 0.85), #FF4040, #FFA500, #00FF00);background-clip: text;-webkit-background-clip: text;-webkit-text-fill-color: transparent;",Gemini
-2 1,https://feiji666.net/, ,color: #6777ef;, PlaneCloud 
-2 2,https://app.bstex.club/#/dashboard,󰑣 ,color: #6777ef;,BSTE
+2 1,BSTE.cloud,󰑣 ,color: #485be7;,BSTE
+2 2,BSTE.cc,󰑣 ,color: #6777ef;,BSTE
 2 3,https://x.com/home, ,color: #1E90FF;, Twitter 
 2 4,https://x.com/i/grok, ,color: #0b0d0f,Grok
 3 1,https://www.pixiv.net/,󰬗 ,color: #1E90FF;, Pixiv 
@@ -13,3 +13,4 @@ index,url,icon_class,icon_color,name_txt
 3 4,https://chatgpt.com/c, ,color: #0b0d0f, ChatGPT
 4 1,https://x.com/,󰕃 ,color: #96028e;, Twitch 
 4 2,https://www.nerdfonts.com/, ,color: #625c50;, Nerd-Font 
+4 3,https://feiji666.net/, ,color: #6777ef;, PlaneCloud 
