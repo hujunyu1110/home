@@ -33,15 +33,25 @@ EXTRA_CHARS = (
 )
 
 
+SKIP_DIRS = ("node_modules", "dist", ".git", ".idea", ".vscode")
+
+
+def iter_source_files():
+    """只扫描站点源码，忽略依赖目录与构建产物，避免子集被无关字符撑大。"""
+    for ext in ("*.html", "*.css", "*.js", "*.csv"):
+        for path in glob.glob(os.path.join(ROOT, "**", ext), recursive=True):
+            rel = os.path.relpath(path, ROOT)
+            if any(part in SKIP_DIRS for part in rel.split(os.sep)):
+                continue
+            yield path
+
+
 def main():
     chars = {chr(c) for c in range(0x20, 0x7F)}
     chars.update(EXTRA_CHARS)
-    for ext in ("*.html", "*.css", "*.js", "*.csv"):
-        for path in glob.glob(os.path.join(ROOT, "**", ext), recursive=True):
-            if os.sep + ".git" + os.sep in path:
-                continue
-            with open(path, encoding="utf-8", errors="ignore") as f:
-                chars.update(f.read())
+    for path in iter_source_files():
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            chars.update(f.read())
     chars -= {"\n", "\r", "\t"}
 
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as f:
