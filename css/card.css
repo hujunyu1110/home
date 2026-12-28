@@ -1,6 +1,6 @@
 @font-face {
     font-family: "NFFonts";
-    src: url("../fonts/Symbols-2048-em Nerd Font Complete.woff2") format("woff2");
+    src: url("../fonts/Symbols-2048-em-NerdFont-subset.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -8,6 +8,23 @@
 
 @font-face {
     font-family: "MapleMonoNF";
+    src: url("../fonts/MapleMono-NF-CN-Regular-subset.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* 完整字体兜底：子集未收录的字形才下载 */
+@font-face {
+    font-family: "NFFontsFull";
+    src: url("../fonts/Symbols-2048-em Nerd Font Complete.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MapleMonoNFCNFull";
     src: url("../fonts/MapleMono-NF-CN-Regular.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
@@ -16,7 +33,7 @@
 
 
 body {
-    font-family: NFFonts, MapleMonoNF, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
+    font-family: NFFonts, MapleMonoNF, NFFontsFull, MapleMonoNFCNFull, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
     width: 98%;
     padding-left: 3%;
     background: linear-gradient(120deg, #949cbb 0%, #626880 100%);

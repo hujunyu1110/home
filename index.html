@@ -8,9 +8,12 @@
     <link href="./img/favicon.ico" rel="icon" />
     <link href="./css/bootstrap.min.css" rel="stylesheet" />
     <link href="./css/common.css" rel="stylesheet" />
-    <script src="./script/base/vue.min.js"></script>
-    <script src="./script/base/vue-resource.min.js"></script>
-    <script src="./script/csv.js"></script>
+    <link rel="preload" href="./fonts/Symbols-2048-em-NerdFont-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/MapleMono-NF-Regular-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./data/home.csv" as="fetch" crossorigin />
+    <script src="./script/base/vue.min.js" defer></script>
+    <script src="./script/base/vue-resource.min.js" defer></script>
+    <script src="./script/csv.js" defer></script>
 </head>
 
 <body>
@@ -76,7 +79,7 @@
 
     </div>
 
-    <script src="./script/main.js"></script>
+    <script src="./script/main.js" defer></script>
 
 </body>
 

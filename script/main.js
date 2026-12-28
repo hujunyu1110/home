@@ -3,6 +3,9 @@ var vm = new Vue({
         link_sites: [],
         // 已加载的页面数据缓存，避免切 tab 时重复请求
         pageCache: {},
+        // 正在加载中的页面请求，避免同一页并发重复请求
+        pagePending: {},
+        currentPage: '',
         search_sites: [{
             index: 0,
             search_calss: 'firstFlowFirstColm searchengine',
@@ -40,9 +43,29 @@ var vm = new Vue({
     }, mounted: function () {
         // 窗口尺寸变化时重新计算布局
         window.addEventListener('resize', this.onResize)
+        // 首屏 load 完成后再利用空闲时间预取其它 tab，避免和首屏资源抢带宽
+        const prefetch = () => this.prefetchPages(['congya', 'ssr', 'work'])
+        const schedulePrefetch = () => {
+            if ('requestIdleCallback' in window) {
+                this._idleId = window.requestIdleCallback(prefetch, { timeout: 3000 })
+            } else {
+                this._prefetchTimer = setTimeout(prefetch, 1500)
+            }
+        }
+        this._onLoadPrefetch = schedulePrefetch
+        if (document.readyState === 'complete') {
+            schedulePrefetch()
+        } else {
+            window.addEventListener('load', this._onLoadPrefetch, { once: true })
+        }
     }, beforeDestroy: function () {
         window.removeEventListener('resize', this.onResize)
+        window.removeEventListener('load', this._onLoadPrefetch)
         clearTimeout(this._resizeTimer)
+        clearTimeout(this._prefetchTimer)
+        if (this._idleId !== undefined && 'cancelIdleCallback' in window) {
+            window.cancelIdleCallback(this._idleId)
+        }
     }, methods: {
         // 窗口尺寸变化后重新计算横竖屏布局（100ms 防抖）
         onResize: function () {
@@ -108,18 +131,52 @@ var vm = new Vue({
         // 初始化数组及序号
         // 数据来源于 ./data/<page>.csv，表头：index,url,icon_class,icon_color,name_txt
         createData: function (page) {
-            // 命中缓存直接赋值，避免重复请求
-            if (this.pageCache[page]) {
-                this.link_sites = this.pageCache[page]
-                return
-            }
-            this.$http.get('./data/' + page + '.csv').then(function (res) {
-                let data = window.CsvUtil.parseCsvToJson(res.body)
-                this.pageCache[page] = data
-                this.link_sites = data
+            this.currentPage = page
+            const self = this
+            this.loadPage(page).then(function (data) {
+                // 快速连续切 tab 时，忽略已不是当前页的晚到结果
+                if (self.currentPage === page) self.link_sites = data
             }, function (err) {
                 console.error('加载链接数据失败：' + page, err)
-                this.link_sites = []
+                if (self.currentPage === page) self.link_sites = []
+            })
+        },
+        // 加载并缓存某页 CSV；同一页的并发请求只发一次
+        loadPage: function (page) {
+            if (this.pageCache[page]) return Promise.resolve(this.pageCache[page])
+            if (!this.pagePending[page]) {
+                const self = this
+                this.pagePending[page] = new Promise(function (resolve, reject) {
+                    self.$http.get('./data/' + page + '.csv').then(function (res) {
+                        const data = window.CsvUtil.parseCsvToJson(res.body)
+                        self.pageCache[page] = data
+                        resolve(data)
+                    }, function (err) {
+                        // 失败后清掉 pending，下次切换时可以重试
+                        delete self.pagePending[page]
+                        reject(err)
+                    })
+                })
+            }
+            return this.pagePending[page]
+        },
+        // 空闲时预取其它 tab（不改变当前显示）
+        prefetchPages: function (pages) {
+            const self = this
+            // Work tab 的中文字体子集也等首屏 load 之后再取，不和首屏资源抢带宽
+            if (!document.querySelector('link[data-prefetch="cn-font"]')) {
+                const font = document.createElement('link')
+                font.rel = 'prefetch'
+                font.as = 'font'
+                font.type = 'font/woff2'
+                font.crossOrigin = 'anonymous'
+                font.href = './fonts/MapleMono-NF-CN-Regular-subset.woff2'
+                font.setAttribute('data-prefetch', 'cn-font')
+                document.head.appendChild(font)
+            }
+            pages.forEach(function (page) {
+                if (page === self.currentPage || self.pageCache[page] || self.pagePending[page]) return
+                self.loadPage(page).catch(function () {})
             })
         },
     },

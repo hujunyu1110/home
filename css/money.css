@@ -1,11 +1,10 @@
 @font-face {
     font-family: "MapleMonoNF";
-    src: url("../fonts/MapleMono-NF-CN-Regular.woff2") format("woff2");
+    src: url("../fonts/MapleMono-NF-CN-Regular-subset.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
-
 
 body {
     background: linear-gradient(120deg, #949cbb 0%, #626880 100%);

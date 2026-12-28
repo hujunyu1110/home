@@ -1,5 +1,13 @@
 @font-face {
     font-family: "MapleMonoNF";
+    src: url("../fonts/MapleMono-NF-CN-Regular-subset.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "MapleMonoNFCNFull";
     src: url("../fonts/MapleMono-NF-CN-Regular.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
@@ -122,7 +130,7 @@ body {
 }
 
 .tittle_name {
-    font-family: MapleMonoNF, serif;
+    font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
     padding-left: 5px;
     display: inline;
     font-weight: bold;
@@ -140,7 +148,7 @@ body {
 }
 
 .bank_name {
-    font-family: MapleMonoNF, serif;
+    font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
     font-weight: bold;
     font-size: 13px;
 }
@@ -152,7 +160,7 @@ body {
 .loan,
 .card_tax,
 .card_name {
-    font-family: MapleMonoNF, serif;
+    font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
 }
 
 .card_name {
@@ -160,7 +168,7 @@ body {
 }
 
 .card_union {
-    font-family: MapleMonoNF, serif;
+    font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
 }
 
 .card_level {
@@ -170,7 +178,7 @@ body {
 .tax_free,
 .tax_status,
 .ext {
-    font-family: MapleMonoNF, serif;
+    font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
 }
 
 .ext {
@@ -198,7 +206,7 @@ body {
     }
 
     .tittle_name {
-        font-family: MapleMonoNF, serif;
+        font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
         padding-left: 5px;
         display: inline;
         font-weight: bold;
@@ -220,7 +228,7 @@ body {
     }
 
     .bank_name {
-        font-family: MapleMonoNF, serif;
+        font-family: MapleMonoNF, MapleMonoNFCNFull, serif;
         font-weight: bold;
         font-size: 22px;
     }
