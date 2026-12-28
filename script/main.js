@@ -8,24 +8,10 @@ var vm = new Vue({
         currentPage: '',
         search_sites: [{
             index: 0,
-            search_calss: 'firstFlowFirstColm searchengine',
-            icon_class: '󱁴 ',
-            icon_color: 'color: #1E90FF;',
-            name_txt: ' Baidu ',
-            icon: "\f08f3",
-        }, {
-            index: 1,
             search_calss: 'firstFlowFirstColm searchengine mouseOn engon',
             icon_class: '󰂤 ',
             icon_color: 'color: #20B2AA;',
             name_txt: ' Bing ',
-            icon: "\f08f3",
-        }, {
-            index: 2,
-            search_calss: 'firstFlowFirstColm searchengine',
-            icon_class: ' ',
-            icon_color: 'color: #EEAD0E;',
-            name_txt: ' Google ',
             icon: "\f08f3",
         },],
         search_str: '',
@@ -81,7 +67,7 @@ var vm = new Vue({
             this.createData(pageName)
             // if (pageName === 'home') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
             if (pageName === 'home') this.all_link_class = 'col-sm-4 col-md-3 firstFlow'
-            if (pageName === 'congya') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
+            if (pageName === 'congya') this.all_link_class = 'col-sm-4 col-md-3 firstFlow'
             if (pageName === 'ssr') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
             if (pageName === 'work') this.all_link_class = 'col-sm-4 col-md-2 firstFlow_1'
         }, getPagesStyle: function () {
@@ -99,16 +85,7 @@ var vm = new Vue({
             const keyword = (this.search_str || '').trim()
             if (!keyword) return
             const q = encodeURIComponent(keyword)
-            let flag = 0
-            for (let i = 0; i < this.search_sites.length; i++) {
-                if (this.search_sites[i].search_calss.indexOf("engon") !== -1) flag = i
-            }
-            const engines = [
-                "https://www.baidu.com/s?ie=UTF-8&wd=" + q,
-                "https://www.bing.com/search?q=" + q,
-                "https://www.google.com.hk/search?q=" + q,
-            ]
-            window.open(engines[flag], "_blank")
+            window.open("https://www.bing.com/search?q=" + q, "_blank")
             this.search_str = ''
         }, /* 初始化函数 */
         methodToTrigger: function () {

@@ -27,20 +27,6 @@
 
     <div class="containerMain">
 
-        <div class="row searchModel" id="search_icons">
-            <div v-bind:class="searchImgEx4_class"></div>
-            <div v-bind:class="searchImg_class" v-for="site in search_sites">
-                <div class="divhei" style="padding-left: 2px;padding-right: 4px;padding-top: 2px;padding-bottom: 2px;">
-                    <div @click="selectSearch(site.index)" v-bind:class="site.search_calss">
-                        <i v-bind:style="site.icon_color" class='nf search_logo' style='font-style: normal; font-weight:lighter;'>{{ site.icon_class }}</i>
-                        <!-- <i v-bind:style="site.icon_color">{{site.icon}}</i> -->
-                        <p class="btntitle">{{site.name_txt}}</p>
-                    </div>
-                </div>
-            </div>
-            <div v-bind:class="searchImgEx5_class"></div>
-        </div>
-
         <div class="row searchModel">
             <div v-bind:class="searchExCh_class"></div>
             <div v-bind:class="searchCh_class">
@@ -49,7 +35,7 @@
             <div class="col-xs-5 col-sm-1 firstFlowoo">
                 <div class="divhei" style="padding: 0px;">
                     <div @click="witchSearch" class="firstFlowFirstColmo
-                            mouseOn" id="search"><i class="nf" style='font-style: normal;'> </i>
+                            mouseOn" id="search"><i class="nf" style='font-style: normal;'>󰂤 </i>
                     </div>
                 </div>
             </div>
