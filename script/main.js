@@ -58,8 +58,8 @@ var vm = new Vue({
             this.createData(pageName)
             // if (pageName === 'home') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
             if (pageName === 'home') this.all_link_class = 'col-sm-4 col-md-3 firstFlow'
-            if (pageName === 'congya') this.all_link_class = 'col-sm-4 col-md-3 firstFlow'
-            if (pageName === 'ssr') this.all_link_class = 'col-sm-4 col-md-3 firstFlow'
+            if (pageName === 'congya') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
+            if (pageName === 'ssr') this.all_link_class = 'col-sm-4 col-md-2 firstFlow'
             if (pageName === 'work') this.all_link_class = 'col-sm-4 col-md-2 firstFlow_1'
         }, getPagesStyle: function () {
             return this.all_link_class
