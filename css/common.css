@@ -160,6 +160,9 @@ div .firstFlowFirstColmo {
     border: 1px solid #b3b3b3;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    /* 光标：改成主题灰蓝的块状，不再是突兀的黑色细线 */
+    caret-color: rgb(76 79 105 / 0.75);
+    caret-shape: block;
 }
 
 /* 聚焦时去掉浏览器默认黑框，改用柔和的高亮描边 */
