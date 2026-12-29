@@ -163,8 +163,9 @@
     // 卡片墙渲染
     function renderCards() {
         cardView.innerHTML = state.link_sites.map(function (site) {
+            const imgSrc = site.img ? '../' + escapeHtml(site.img) : ''
             return '<div class="' + escapeHtml(site.model_class) + '" data-index="' + escapeHtml(site.index) + '">' +
-                '<img class="' + escapeHtml(site.img_class) + '" src="' + escapeHtml(site.img) + '" alt="" loading="lazy" decoding="async">' +
+                '<img class="' + escapeHtml(site.img_class) + '" src="' + imgSrc + '" alt="" loading="lazy" decoding="async">' +
                 '<p class="tittle_name">银行名称：</p>' +
                 '<p class="detial_name bank_name">' + escapeHtml(site.bank_name) + '</p><br />' +
                 '<p class="tittle_name">卡名称：</p>' +
@@ -403,5 +404,5 @@
         if (card && cardView.contains(card)) to_top(Number(card.getAttribute('data-index')))
     })
 
-    createData('./data/' + document.title + '.csv')
+    createData('../data/' + document.title + '.csv')
 })()

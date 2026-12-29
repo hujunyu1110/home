@@ -58,9 +58,10 @@
 
     function render() {
         app.innerHTML = link_sites.map(function (site) {
+            const imgSrc = site.img ? '../' + escapeHtml(site.img) : ''
             const name = escapeHtml(site.card_name)
             return '<div class="' + escapeHtml(site.model_class) + '" data-index="' + escapeHtml(site.index) + '">' +
-                '<img class="card_img" src="' + escapeHtml(site.img) + '" alt="' + name + '" title="' + name + '" loading="lazy" decoding="async">' +
+                '<img class="card_img" src="' + imgSrc + '" alt="' + name + '" title="' + name + '" loading="lazy" decoding="async">' +
                 '</div>'
         }).join('')
     }
@@ -77,7 +78,7 @@
         if (card && app.contains(card)) click_center(Number(card.getAttribute('data-index')))
     })
 
-    fetch('./data/card.csv')
+    fetch('../data/card.csv')
         .then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status)
             return res.text()
