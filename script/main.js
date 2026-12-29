@@ -15,20 +15,12 @@ var vm = new Vue({
             icon: "\f08f3",
         },],
         search_str: '',
-        searchImgEx4_class: "col-xs-6 col-sm-4 firstFlowoo searchImgEx4",
-        searchImgEx5_class: "col-xs-6 col-sm-5 firstFlowoo searchImgEx5",
-        searchImg_class: "col-xs-6 col-sm-1 firstFlowcc searchImg",
-        searchExCh_class: "col-xs-5 col-sm-3 firstFlow searchExCh",
-        searchCh_class: "col-xs-5 col-sm-5 firstFlow searchCh",
         all_link_class: 'col-sm-4 col-md-3 firstFlow',
     }, created: function () {
         let tittle_str = document.title
-        this.methodToTrigger()
         //this.createData('/files/' + tittle_str + '.json')
         this.createData(tittle_str)
     }, mounted: function () {
-        // 窗口尺寸变化时重新计算布局
-        window.addEventListener('resize', this.onResize)
         // 首屏 load 完成后再利用空闲时间预取其它 tab，避免和首屏资源抢带宽
         const prefetch = () => this.prefetchPages(['congya', 'ssr', 'work'])
         const schedulePrefetch = () => {
@@ -45,19 +37,12 @@ var vm = new Vue({
             window.addEventListener('load', this._onLoadPrefetch, { once: true })
         }
     }, beforeDestroy: function () {
-        window.removeEventListener('resize', this.onResize)
         window.removeEventListener('load', this._onLoadPrefetch)
-        clearTimeout(this._resizeTimer)
         clearTimeout(this._prefetchTimer)
         if (this._idleId !== undefined && 'cancelIdleCallback' in window) {
             window.cancelIdleCallback(this._idleId)
         }
     }, methods: {
-        // 窗口尺寸变化后重新计算横竖屏布局（100ms 防抖）
-        onResize: function () {
-            clearTimeout(this._resizeTimer)
-            this._resizeTimer = setTimeout(() => this.methodToTrigger(), 100)
-        },
         // 打开页面
         openPage: (url) => {
             window.open(url, "_blank");
@@ -87,23 +72,6 @@ var vm = new Vue({
             const q = encodeURIComponent(keyword)
             window.open("https://www.bing.com/search?q=" + q, "_blank")
             this.search_str = ''
-        }, /* 初始化函数 */
-        methodToTrigger: function () {
-            let he = document.body.clientHeight;
-            let wi = document.body.clientWidth;
-            if (he < wi) {
-                this.searchImgEx4_class = 'col-xs-6 col-sm-4 firstFlowoo searchImgEx4'
-                this.searchImgEx5_class = 'col-xs-6 col-sm-5 firstFlowoo searchImgEx5'
-                this.searchImg_class = "col-xs-6 col-sm-1 firstFlowcc searchImg"
-                this.searchExCh_class = "col-xs-5 col-sm-3 firstFlow searchExCh"
-                this.searchCh_class = "col-xs-5 col-sm-5 firstFlow searchCh"
-            } else {
-                this.searchImgEx4_class = 'col-xs-6 col-sm-3 firstFlowoo searchImgEx4'
-                this.searchImgEx5_class = 'col-xs-6 firstFlowoo searchImgEx5'
-                this.searchImg_class = "col-xs-6 col-sm-3 firstFlowcc searchImg"
-                this.searchExCh_class = "col-xs-5 col-sm-1 firstFlow searchExCh"
-                this.searchCh_class = "col-xs-5 col-sm-9 firstFlow searchCh"
-            }
         },
         // 初始化数组及序号
         // 数据来源于 ./data/<page>.csv，表头：index,url,icon_class,icon_color,name_txt

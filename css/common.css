@@ -306,6 +306,17 @@ div .firstFlowFirstColmo {
     box-shadow: 0 0 5px #c7c7c7;
 }
 
+/* 搜索框行：横竖屏列宽用媒体查询决定（与 Bootstrap col-sm-* 断点一致，>=768px 生效） */
+@media (min-width: 768px) and (orientation: landscape) {
+    .searchModel > .searchExCh { width: 25%; }          /* 左右各 3 列占位 */
+    .searchModel > .searchCh { width: 41.66666667%; }  /* 中间输入框 5 列 */
+}
+
+@media (min-width: 768px) and (orientation: portrait) {
+    .searchModel > .searchExCh { width: 8.33333333%; } /* 左右各 1 列占位 */
+    .searchModel > .searchCh { width: 75%; }           /* 中间输入框 9 列 */
+}
+
 /* TODO:横屏 */
 @media (orientation: landscape) {
     .weatherClass {

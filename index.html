@@ -1,4 +1,4 @@
-<!DOCTYPE>
+<!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
@@ -32,8 +32,8 @@
     <div class="containerMain">
 
         <div class="row searchModel">
-            <div v-bind:class="searchExCh_class"></div>
-            <div v-bind:class="searchCh_class">
+            <div class="col-xs-5 firstFlow searchExCh"></div>
+            <div class="col-xs-5 firstFlow searchCh">
                 <input @keyup.enter="witchSearch" id="Oinput" name="" type="text" v-model="search_str" value="">
             </div>
             <div class="col-xs-5 col-sm-1 firstFlowoo">
@@ -43,7 +43,7 @@
                     </div>
                 </div>
             </div>
-            <div v-bind:class="searchExCh_class"></div>
+            <div class="col-xs-5 firstFlow searchExCh"></div>
         </div>
 
         <!--链接-->
