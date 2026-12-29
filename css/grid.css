@@ -1,0 +1,169 @@
+/* 精简版 Bootstrap 3.3.7 子集：只保留本站实际用到的样式（约 2KB，替代 121KB 的 bootstrap.min.css）。
+   来源：normalize.css 3.0.3 + Bootstrap 3.3.7 基础样式/栅格，未用到的组件全部剔除。 */
+
+/* normalize 基础 */
+html {
+    font-family: sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333;
+    background-color: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:after,
+:before {
+    box-sizing: border-box;
+}
+
+a {
+    color: #337ab7;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+a:active,
+a:hover {
+    outline: 0;
+}
+
+a:focus {
+    outline: 5px auto -webkit-focus-ring-color;
+    outline-offset: -2px;
+}
+
+a:hover {
+    color: #23527c;
+    text-decoration: underline;
+}
+
+img {
+    border: 0;
+    vertical-align: middle;
+}
+
+p {
+    margin: 0 0 10px;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+}
+
+input {
+    line-height: normal;
+}
+
+/* Bootstrap 基础样式（reboot）中的这条覆盖 normalize 的 line-height:normal */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+table {
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+
+td,
+th {
+    padding: 0;
+}
+
+th {
+    text-align: left;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* 栅格：本站只用到 .row 与下列 6 个列类（历史遗留的 co-md-2 是拼写错误，无对应样式） */
+.row {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.row:after,
+.row:before {
+    display: table;
+    content: " ";
+}
+
+.row:after {
+    clear: both;
+}
+
+.col-md-2,
+.col-md-3,
+.col-sm-1,
+.col-sm-4,
+.col-xs-4,
+.col-xs-5 {
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.col-xs-4,
+.col-xs-5 {
+    float: left;
+}
+
+.col-xs-4 {
+    width: 33.33333333%;
+}
+
+.col-xs-5 {
+    width: 41.66666667%;
+}
+
+@media (min-width: 768px) {
+    .col-sm-1,
+    .col-sm-4 {
+        float: left;
+    }
+
+    .col-sm-1 {
+        width: 8.33333333%;
+    }
+
+    .col-sm-4 {
+        width: 33.33333333%;
+    }
+}
+
+@media (min-width: 992px) {
+    .col-md-2,
+    .col-md-3 {
+        float: left;
+    }
+
+    .col-md-2 {
+        width: 16.66666667%;
+    }
+
+    .col-md-3 {
+        width: 25%;
+    }
+}
