@@ -8,8 +8,6 @@
     <link href="./css/bootstrap.min.css" rel="stylesheet"/>
     <link href="./css/money.css" rel="stylesheet"/>
     <link rel="preload" href="./fonts/MapleMono-NF-CN-Regular-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="./script/base/vue.min.js" defer></script>
-    <script src="./script/base/vue-resource.min.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -22,18 +20,7 @@
             <th>外币</th>
         </tr>
         </thead>
-        <tbody>
-        <tr v-for="site in moneyList">
-            <td>{{ site.nameDesc }}</td>
-            <td>{{ parseFloat(site.price).toFixed(2) }}</td>
-            <td class="in"><label>
-                <input class="CNYinput" type="text" v-model="site.cny_str" @input="CNYInput(site.index)"/>
-            </label></td>
-            <td class="in"><label>
-                <input class="CNYinput" type="text" v-model="site.for_str" @input="FORNInput(site.index)"/>
-            </label></td>
-        </tr>
-        </tbody>
+        <tbody id="money_tbody"></tbody>
     </table>
 </div>
 <script src="./script/money.js" defer></script>

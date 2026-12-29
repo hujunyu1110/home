@@ -11,8 +11,6 @@
     <link rel="preload" href="./fonts/Symbols-2048-em-NerdFont-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/MapleMono-NF-Regular-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./data/home.csv" as="fetch" crossorigin />
-    <script src="./script/base/vue.min.js" defer></script>
-    <script src="./script/base/vue-resource.min.js" defer></script>
     <script src="./script/csv.js" defer></script>
 </head>
 
@@ -34,11 +32,11 @@
         <div class="row searchModel">
             <div class="col-xs-5 firstFlow searchExCh"></div>
             <div class="col-xs-5 firstFlow searchCh">
-                <input @keyup.enter="witchSearch" id="Oinput" name="" type="text" v-model="search_str" value="">
+                <input id="Oinput" name="" type="text" value="">
             </div>
             <div class="col-xs-5 col-sm-1 firstFlowoo">
                 <div class="divhei" style="padding: 0px;">
-                    <div @click="witchSearch" class="firstFlowFirstColmo
+                    <div class="firstFlowFirstColmo
                             mouseOn" id="search"><i class="nf" style='font-style: normal;'>󰂤 </i>
                     </div>
                 </div>
@@ -47,24 +45,13 @@
         </div>
 
         <!--链接-->
-        <div class="row all_link" id="linklist">
-            <div v-bind:class="getPagesStyle()" v-for="site in link_sites">
-                <div class="divhei" style="padding-left: 2px;padding-right: 4px;padding-top: 2px;padding-bottom: 2px;">
-                    <div @click="openPage(site.url)" class="firstFlowFirstColm mouseOn">
-                        <i style='font-style: normal; font-weight:lighter; transform: scale(1.2); padding-right: 4px;'
-                            v-bind:style='site.icon_color'>{{ site.icon_class }}</i>
-                        <!-- <i v-bind:style="site.icon_color">{{site.icon}}</i> -->
-                        <p style='padding-left: 4px;' class="btntitle">{{site.name_txt}}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="row all_link" id="linklist"></div>
 
         <div class="bottom">
-            <i @click="changePages('home')" style='font-style: normal; font-weight:lighter;'> Home</i>
-            <i @click="changePages('congya')" style='font-style: normal; font-weight:lighter;'>󰇥 Congya</i>
-            <i @click="changePages('ssr')" style='font-style: normal; font-weight:lighter;'> SSR</i>
-            <i @click="changePages('work')" style='font-style: normal; font-weight:lighter;'> Work</i>
+            <i data-page="home" style='font-style: normal; font-weight:lighter;'> Home</i>
+            <i data-page="congya" style='font-style: normal; font-weight:lighter;'>󰇥 Congya</i>
+            <i data-page="ssr" style='font-style: normal; font-weight:lighter;'> SSR</i>
+            <i data-page="work" style='font-style: normal; font-weight:lighter;'> Work</i>
         </div>
 
     </div>
