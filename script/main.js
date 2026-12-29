@@ -126,13 +126,3 @@ var vm = new Vue({
         },
     },
 })
-
-var openDiv = new Vue({
-    el: '#holiday',
-    methods: {
-        openPage: (url) => {
-            window.open(url, "_blank");
-            //window.open(url, "_self");
-        },
-    }
-})
