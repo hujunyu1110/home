@@ -94,19 +94,9 @@
         searchInput.value = ''
     }
 
-    // 空闲时预取其它 tab（不改变当前显示）
+    // 空闲时预取其它 tab 的数据（不改变当前显示）。
+    // 中文字体不预取：只有真正切到含中文的 tab 时才由浏览器按需下载，避免首页白下 113KB。
     function prefetchPages(pages) {
-        // Work tab 的中文字体子集也等首屏 load 之后再取，不和首屏资源抢带宽
-        if (!document.querySelector('link[data-prefetch="cn-font"]')) {
-            const font = document.createElement('link')
-            font.rel = 'prefetch'
-            font.as = 'font'
-            font.type = 'font/woff2'
-            font.crossOrigin = 'anonymous'
-            font.href = './fonts/MapleMono-NF-CN-Regular-subset.woff2'
-            font.setAttribute('data-prefetch', 'cn-font')
-            document.head.appendChild(font)
-        }
         pages.forEach(function (page) {
             if (page === currentPage || pageCache[page] || pagePending[page]) return
             loadPage(page).catch(function () {})
