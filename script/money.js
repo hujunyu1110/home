@@ -29,10 +29,10 @@
                 '<td>' + escapeHtml(site.nameDesc) + '</td>' +
                 '<td>' + escapeHtml(price) + '</td>' +
                 '<td class="in"><label>' +
-                '<input class="CNYinput" type="text" data-index="' + escapeHtml(site.index) + '" data-field="cny" value="' + escapeHtml(site.cny_str) + '"/>' +
+                '<input class="CNYinput" type="text" inputmode="decimal" aria-label="' + escapeHtml(site.nameDesc) + ' 人民币" data-index="' + escapeHtml(site.index) + '" data-field="cny" value="' + escapeHtml(site.cny_str) + '"/>' +
                 '</label></td>' +
                 '<td class="in"><label>' +
-                '<input class="CNYinput" type="text" data-index="' + escapeHtml(site.index) + '" data-field="for" value="' + escapeHtml(site.for_str) + '"/>' +
+                '<input class="CNYinput" type="text" inputmode="decimal" aria-label="' + escapeHtml(site.nameDesc) + ' 外币" data-index="' + escapeHtml(site.index) + '" data-field="for" value="' + escapeHtml(site.for_str) + '"/>' +
                 '</label></td>' +
                 '</tr>'
         }).join('')

@@ -107,3 +107,75 @@ tbody tr:hover {
         height: 52px;
     }
 }
+
+@media (max-device-width: 767px) {
+    #app {
+        padding: 20px 24px 48px;
+    }
+
+    table, tbody {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        margin-bottom: 18px;
+        padding: 12px 18px 18px;
+        border-radius: 8px;
+    }
+
+    tbody td {
+        min-width: 0;
+        padding: 12px 8px;
+        font-size: 36px;
+    }
+
+    tbody td:first-child {
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    tbody td:nth-child(2) {
+        text-align: right;
+    }
+
+    tbody td:nth-child(2)::before {
+        content: "汇率 ";
+        opacity: 0.8;
+        font-size: 30px;
+    }
+
+    .in {
+        padding: 8px;
+        text-align: left;
+    }
+
+    .in::before {
+        display: block;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 30px;
+    }
+
+    .in:nth-child(3)::before { content: "人民币"; }
+    .in:nth-child(4)::before { content: "外币"; }
+
+    .in input {
+        height: 110px;
+        padding: 8px 14px;
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.06);
+        font-size: 40px;
+        text-align: left;
+    }
+}
