@@ -5,13 +5,14 @@
     python3 -m pip install fonttools brotli
     python3 tools/subset_fonts.py
 
-做法：扫描站点 html/css/js/csv 里实际出现（显示或会写入页面）的字符，忽略
-注释里的文字，用 pyftsubset 只保留这些字形，输出 fonts/*-subset.woff2。
-CSS 优先使用子集字体，完整字体保留为兜底：以后新增了未收录的字符/图标会
-自动回退到完整字体，样式不丢，只是那一个字符会多下载一次完整字体。
-新增较多链接后重新运行本脚本即可重新瘦身。
+做法：按页面拆分字符集，忽略源码注释，用 pyftsubset 生成首页拉丁子集（含
+首页图标）以及各页面独立的中文字体子集（fonts/*-subset.woff2）。图标直接
+使用 MapleMono-NF 自带的 Nerd Font 字形，不单独加载 Symbols 字体。中文字体
+按需由 CSS 触发下载：首页首屏只用拉丁子集，切到含中文的 tab 才加载首页中文
+子集；银行卡页、汇率页各自加载自己的子集。
+完整字体保留为兜底：以后新增了未收录的字符/图标会自动回退到完整字体。
+修改链接、卡片备注或页面文案后重新运行本脚本即可更新子集。
 """
-import glob
 import os
 import re
 import subprocess
@@ -19,11 +20,18 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = [
-    ("Symbols-2048-em Nerd Font Complete.woff2", "Symbols-2048-em-NerdFont-subset.woff2"),
-    ("MapleMono-NF-Regular_minified.woff2", "MapleMono-NF-Regular-subset.woff2"),
-    ("MapleMono-NF-CN-Regular.woff2", "MapleMono-NF-CN-Regular-subset.woff2"),
-]
+LATIN_FONT = ("MapleMono-NF-Regular_minified.woff2", "MapleMono-NF-Regular-subset.woff2")
+CN_SOURCE = "MapleMono-NF-CN-Regular.woff2"
+
+# 首页拉丁文本首屏就要用；四个 tab 的 CSV 里的中文合并进首页中文子集，切 tab 不触发兜底
+HOME_FILES = (
+    "index.html", "script/main.js", "script/csv.js",
+    "data/home.csv", "data/congya.csv", "data/ssr.csv", "data/work.csv",
+)
+CARD_FILES = ("pages/card.html", "script/card.js", "script/csv.js", "data/card.csv")
+MONEY_FILES = ("pages/countMoney.html", "script/money.js")
+
+ASCII_CHARS = {chr(c) for c in range(0x20, 0x7F)}
 
 # 汇率页的币种名来自 mxnzp 接口（不在源码里），按接口当前的 nameDesc 一并收录
 EXTRA_CHARS = (
@@ -33,9 +41,6 @@ EXTRA_CHARS = (
     "人民币/沙特里亚尔 人民币/匈牙利福林 人民币/波兰兹罗提 人民币/丹麦克朗 "
     "人民币/瑞典克朗 人民币/挪威克朗 人民币/土耳其里拉 人民币/墨西哥比索 人民币/泰铢"
 )
-
-
-SKIP_DIRS = ("node_modules", "dist", ".git", ".idea", ".vscode")
 
 
 def strip_js_comments(text):
@@ -154,31 +159,43 @@ def strip_comments(text, extension):
     return text
 
 
-def iter_source_files():
-    """只扫描站点源码，忽略依赖目录与构建产物，避免子集被无关字符撑大。"""
-    for ext in ("*.html", "*.css", "*.js", "*.csv"):
-        for path in glob.glob(os.path.join(ROOT, "**", ext), recursive=True):
-            rel = os.path.relpath(path, ROOT)
-            if any(part in SKIP_DIRS for part in rel.split(os.sep)):
-                continue
-            yield path
+def collect_chars(relative_paths, extra=""):
+    chars = set(extra)
+    for rel in relative_paths:
+        path = os.path.join(ROOT, rel)
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            chars.update(strip_comments(f.read(), os.path.splitext(rel)[1].lower()))
+    return chars - {"\n", "\r", "\t"}
+
+
+def is_icon_char(char):
+    code = ord(char)
+    return 0xE000 <= code <= 0xF8FF or 0xF0000 <= code <= 0x10FFFF
+
+
+def build_jobs():
+    home_chars = collect_chars(HOME_FILES)
+    card_chars = collect_chars(CARD_FILES) | ASCII_CHARS
+    money_chars = collect_chars(MONEY_FILES, EXTRA_CHARS) | ASCII_CHARS
+
+    # 首页拉丁子集放 ASCII 和 MapleMono 自带的图标字形；汉字和中文标点放在首页中文子集里按需加载
+    home_latin = {c for c in home_chars if not ('\u4e00' <= c <= '\u9fff')} | ASCII_CHARS
+    home_cn = {c for c in home_chars if ord(c) > 127 and not is_icon_char(c)}
+
+    return [
+        (LATIN_FONT[0], LATIN_FONT[1], home_latin),
+        (CN_SOURCE, "MapleMono-NF-CN-home-subset.woff2", home_cn),
+        (CN_SOURCE, "MapleMono-NF-CN-card-subset.woff2", card_chars),
+        (CN_SOURCE, "MapleMono-NF-CN-money-subset.woff2", money_chars),
+    ]
 
 
 def main():
-    chars = {chr(c) for c in range(0x20, 0x7F)}
-    chars.update(EXTRA_CHARS)
-    for path in iter_source_files():
-        with open(path, encoding="utf-8", errors="ignore") as f:
-            text = strip_comments(f.read(), os.path.splitext(path)[1].lower())
-        chars.update(text)
-    chars -= {"\n", "\r", "\t"}
-
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as f:
-        text_file = f.name
-        f.write("".join(sorted(chars)))
-
-    try:
-        for src, dst in FONTS:
+    for src, dst, chars in build_jobs():
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as f:
+            text_file = f.name
+            f.write("".join(sorted(chars)))
+        try:
             src_path = os.path.join(ROOT, "fonts", src)
             dst_path = os.path.join(ROOT, "fonts", dst)
             subprocess.run(
@@ -189,14 +206,15 @@ def main():
                     src_path,
                     "--text-file=" + text_file,
                     "--flavor=woff2",
-                    "--layout-features=*",
+                    "--layout-features=kern",
+                    "--no-layout-closure",
                     "--output-file=" + dst_path,
                 ],
                 check=True,
             )
             print(f"{dst}: {os.path.getsize(dst_path) / 1024:.1f} KB")
-    finally:
-        os.remove(text_file)
+        finally:
+            os.remove(text_file)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,4 @@
 @font-face {
-    font-family: "NFFonts";
-    src: url("../fonts/Symbols-2048-em-NerdFont-subset.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
     font-family: "MapleMonoNF";
     src: url("../fonts/MapleMono-NF-Regular-subset.woff2") format("woff2");
     font-weight: normal;
@@ -16,21 +8,13 @@
 
 @font-face {
     font-family: "MapleMonoNF-CN";
-    src: url("../fonts/MapleMono-NF-CN-Regular-subset.woff2") format("woff2");
+    src: url("../fonts/MapleMono-NF-CN-home-subset.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
 /* 完整字体兜底：只有出现子集未收录的字形时才下载，避免新增链接/图标变成豆腐块 */
-@font-face {
-    font-family: "NFFontsFull";
-    src: url("../fonts/Symbols-2048-em Nerd Font Complete.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
 @font-face {
     font-family: "MapleMonoNFFull";
     src: url("../fonts/MapleMono-NF-Regular_minified.woff2") format("woff2");
@@ -49,7 +33,7 @@
 
 body {
     background-color: #e6e9ef;
-    font-family: NFFonts, MapleMonoNF, MapleMonoNF-CN, NFFontsFull, MapleMonoNFFull, MapleMonoNFCNFull, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
+    font-family: MapleMonoNF, MapleMonoNF-CN, MapleMonoNFFull, MapleMonoNFCNFull, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Helvetica Neue", serif;
     padding: 0;
     margin: 0;
     border: 0;
