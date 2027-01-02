@@ -89,9 +89,8 @@
 
     // Just input res.body
     function createIndex(list_data) {
-        const preferred = ['USD', 'SGD', 'HKD', 'JPY']
+        const preferred = ['USD', 'SGD', 'HKD', 'JPY', 'EUR', 'GBP', 'KRW', 'AUD', 'NZD', 'CHF', 'CAD']
         const groups = preferred.map(function () { return [] })
-        const others = []
         parseMoney(list_data).forEach(function (site) {
             const currencies = String(site.name || '').split('/').map(function (part) {
                 return part.replace(/^\d+/, '').toUpperCase()
@@ -99,10 +98,9 @@
             const priority = preferred.findIndex(function (currency) {
                 return currencies.includes(currency) && currencies.includes('CNY')
             })
-            if (priority === -1) others.push(site)
-            else groups[priority].push(site)
+            if (priority !== -1) groups[priority].push(site)
         })
-        list_data = groups.flat().concat(others)
+        list_data = groups.flat()
         for (let i = 0; i < list_data.length; i++) {
             list_data[i].index = i
             list_data[i].cny_str = ''
