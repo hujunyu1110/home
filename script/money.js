@@ -38,6 +38,10 @@
         }).join('')
     }
 
+    function renderMessage(message) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 12px;">' + escapeHtml(message) + '</td></tr>'
+    }
+
     function getMoney2m() {
         // let money2M = getCookie("money")
         const money2M = localStorage.getItem('money')
@@ -65,7 +69,8 @@
                 getNewMoney2m()
             }
         } else {
-            alert('请求汇率数据过于频繁请稍后刷新进入！')
+            localStorage.removeItem('money')
+            renderMessage('缓存汇率数据无效，正在重新获取…')
             getNewMoney2m()
         }
     }
@@ -77,6 +82,11 @@
                 return res.json()
             })
             .then(function (body) {
+                if (!body || body.code !== 1) {
+                    const msg = (body && body.msg) || '请求汇率数据过于频繁，请稍后刷新重试！'
+                    renderMessage(msg)
+                    return
+                }
                 // setCookie("money", JSON.stringify(res.body), 1)
                 localStorage.setItem('money', JSON.stringify(body))
                 moneyList = createIndex(body)
@@ -84,6 +94,7 @@
             })
             .catch(function (err) {
                 console.error('获取汇率数据失败：', err)
+                renderMessage('获取汇率数据失败，请稍后刷新重试！')
             })
     }
 
@@ -114,31 +125,50 @@
         return (data && data.list) || []
     }
 
+    function parseAmount(raw) {
+        const text = String(raw == null ? '' : raw).trim()
+        if (text === '') return null
+        const num = Number(text)
+        return Number.isFinite(num) ? num : null
+    }
+
     function CNYInput(index) {
         const site = moneyList[index]
         if (!site) return
+        const amount = parseAmount(site.cny_str)
+        const price = Number(site.price)
+        if (amount === null || !Number.isFinite(price) || price <= 0) {
+            site.for_str = ''
+            return
+        }
         if ('CNY' === site.to) {
             if ('100JPY/CNY' === site.name) {
-                site.for_str = ((site.cny_str / site.price) * 100).toFixed(2)
+                site.for_str = ((amount / price) * 100).toFixed(2)
             } else {
-                site.for_str = (site.cny_str / site.price).toFixed(2)
+                site.for_str = (amount / price).toFixed(2)
             }
         } else {
-            site.for_str = (site.cny_str * site.price).toFixed(2)
+            site.for_str = (amount * price).toFixed(2)
         }
     }
 
     function FORNInput(index) {
         const site = moneyList[index]
         if (!site) return
+        const amount = parseAmount(site.for_str)
+        const price = Number(site.price)
+        if (amount === null || !Number.isFinite(price) || price <= 0) {
+            site.cny_str = ''
+            return
+        }
         if ('CNY' === site.to) {
             if ('100JPY/CNY' === site.name) {
-                site.cny_str = ((site.for_str * site.price) / 100).toFixed(2)
+                site.cny_str = ((amount * price) / 100).toFixed(2)
             } else {
-                site.cny_str = (site.for_str * site.price).toFixed(2)
+                site.cny_str = (amount * price).toFixed(2)
             }
         } else {
-            site.cny_str = (site.for_str / site.price).toFixed(2)
+            site.cny_str = (amount / price).toFixed(2)
         }
     }
 
