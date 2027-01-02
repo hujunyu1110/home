@@ -108,8 +108,6 @@ body {
 .bottom i.active {
     color: rgb(76 79 105);
     font-weight: bold !important;
-    padding-bottom: 2px;
-    border-bottom: 2px solid rgb(76 79 105 / 0.85);
 }
 
 div .firstFlowFirstColm {
