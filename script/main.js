@@ -19,6 +19,7 @@
     const linkList = document.getElementById('linklist')
     const searchInput = document.getElementById('Oinput')
     const searchButton = document.getElementById('search')
+    const tabItems = document.querySelectorAll('.bottom i[data-page]')
 
     function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
@@ -28,6 +29,17 @@
             '"': '&quot;',
             "'": '&#39;',
         })[char])
+    }
+
+    function updateActiveTab(page) {
+        tabItems.forEach(function (tab) {
+            tab.classList.toggle('active', tab.getAttribute('data-page') === page)
+        })
+    }
+
+    function getHashPage() {
+        const hash = String(window.location.hash || '').replace(/^#/, '').toLowerCase()
+        return PAGE_LINK_CLASS[hash] ? hash : ''
     }
 
     function renderLinks(rows) {
@@ -70,6 +82,7 @@
     // 载入某页并渲染；快速连续切 tab 时忽略已不是当前页的晚到结果
     function createData(page) {
         currentPage = page
+        updateActiveTab(page)
         loadPage(page).then(function (data) {
             if (currentPage === page) renderLinks(data)
         }, function (err) {
@@ -80,6 +93,13 @@
 
     function changePages(pageName) {
         if (!PAGE_LINK_CLASS[pageName]) return
+        if (window.location.hash !== '#' + pageName) {
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + pageName)
+            } else {
+                window.location.hash = pageName
+            }
+        }
         createData(pageName)
     }
 
@@ -114,14 +134,19 @@
         if (event.key === 'Enter' || event.keyCode === 13) witchSearch()
     })
 
-    document.querySelectorAll('.bottom i[data-page]').forEach(function (tab) {
+    tabItems.forEach(function (tab) {
         tab.addEventListener('click', function () {
             changePages(tab.getAttribute('data-page'))
         })
     })
 
+    window.addEventListener('hashchange', function () {
+        const hashPage = getHashPage()
+        if (hashPage && hashPage !== currentPage) createData(hashPage)
+    })
+
     // 首屏 load 完成后再利用空闲时间预取其它 tab，避免和首屏资源抢带宽
-    const prefetch = function () { prefetchPages(['congya', 'ssr', 'work']) }
+    const prefetch = function () { prefetchPages(Object.keys(PAGE_LINK_CLASS)) }
     const schedulePrefetch = function () {
         if ('requestIdleCallback' in window) {
             window.requestIdleCallback(prefetch, { timeout: 3000 })
@@ -130,7 +155,7 @@
         }
     }
 
-    createData(document.title)
+    createData(getHashPage() || document.title)
 
     if (document.readyState === 'complete') {
         schedulePrefetch()
